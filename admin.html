@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vraj Builders Admin</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f7f5f0;margin:0;padding:25px;color:#17202a}
+h1,h2{color:#102a43}.box{background:#fff;padding:24px;border-radius:14px;max-width:760px;margin:20px auto;box-shadow:0 4px 18px #0002}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+button{background:#102a43;color:#fff;border:0;padding:13px 22px;border-radius:8px;cursor:pointer;font-weight:bold}
+button.del{background:#c0392b;padding:8px 14px}.item{border-bottom:1px solid #ddd;padding:14px 0}
+#panel{display:none}
+</style></head><body>
+<div class="box" id="loginBox"><h1>Vraj Builders Admin</h1>
+<input id="email" value="binginaya708@gmail.com">
+<input id="password" type="password" placeholder="Admin password">
+<button id="loginBtn">Login</button><p id="loginStatus"></p></div>
+
+<div id="panel">
+<div class="box"><h2>Add Property</h2>
+<input id="title" placeholder="Title e.g. 2 Bedroom Apartment">
+<input id="location" placeholder="Location e.g. Ruaka, Nairobi">
+<input id="price" placeholder="Price e.g. KSh 35,000 / month">
+<select id="type"><option>For Rent</option><option>For Sale</option></select>
+<input id="image" placeholder="Photo link (paste image URL, optional)">
+<textarea id="description" rows="3" placeholder="Description: bedrooms, parking, water..."></textarea>
+<button id="addBtn">Publish Property</button><p id="addStatus"></p>
+<button id="logoutBtn">Logout</button></div>
+
+<div class="box"><h2>My Properties</h2><div id="properties">Loading...</div></div>
+<div class="box"><h2>Client Enquiries</h2><div id="enquiries">Loading...</div></div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyARnVevB0mYV0mDlkiMvy12iEiaNKRFnBk",authDomain:"vraj-builders-limited.firebaseapp.com",projectId:"vraj-builders-limited",storageBucket:"vraj-builders-limited.firebasestorage.app",messagingSenderId:"856627194420",appId:"1:856627194420:web:0320f32453f85054c43861"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+loginBtn.onclick=async()=>{try{await signInWithEmailAndPassword(auth,email.value,password.value);}
+catch(e){loginStatus.textContent='❌ Wrong email or password';}};
+logoutBtn.onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{
+ loginBox.style.display=u?'none':'block';panel.style.display=u?'block':'none';
+ if(u){loadProperties();loadEnquiries();}});
+addBtn.onclick=async()=>{
+ if(!title.value||!price.value){addStatus.textContent='Fill title and price';return;}
+ await addDoc(collection(db,'projects'),{title:title.value,location:location.value,price:price.value,type:type.value,image:image.value,description:description.value,createdAt:serverTimestamp()});
+ addStatus.textContent='✅ Property published on website';
+ title.value=location.value=price.value=image.value=description.value='';loadProperties();};
+async function loadProperties(){
+ const s=await getDocs(collection(db,'projects'));properties.innerHTML=s.empty?'No properties yet':'';
+ s.forEach(d=>{const p=d.data();properties.innerHTML+=`<div class="item"><b>${p.title}</b> - ${p.price}<br>${p.location} (${p.type})<br><button class="del" onclick="delItem('projects','${d.id}')">Delete</button></div>`;});}
+async function loadEnquiries(){
+ const s=await getDocs(collection(db,'enquiries'));enquiries.innerHTML=s.empty?'No enquiries yet':'';
+ s.forEach(d=>{const p=d.data();enquiries.innerHTML+=`<div class="item"><b>${p.name}</b> ${p.phone}<br>${p.interest}: ${p.message}<br><button class="del" onclick="delItem('enquiries','${d.id}')">Delete</button></div>`;});}
+window.delItem=async(c,id)=>{if(confirm('Delete this?')){await deleteDoc(doc(db,c,id));loadProperties();loadEnquiries();}};
+</script></body></html>
