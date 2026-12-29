@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vraj Builders Limited | Property Letting & Selling in Nairobi</title>
+<meta name="description" content="Houses and properties for rent and sale in Nairobi. Call 0720896771">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#17202a;background:#f7f5f0}
+header{background:#102a43;color:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:bold}.logo span{color:#f0b429}
+nav a{color:#fff;text-decoration:none;margin-left:20px}
+.hero{padding:80px 6%;background:linear-gradient(rgba(16,42,67,.82),rgba(16,42,67,.82)),url(https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600) center/cover;color:#fff}
+.hero h1{font-size:48px;max-width:700px;margin:0 0 15px}.hero p{font-size:20px;max-width:650px}
+.btn{display:inline-block;background:#f0b429;color:#102a43;padding:14px 24px;border-radius:8px;text-decoration:none;font-weight:bold;margin:8px 8px 0 0;border:0;cursor:pointer}
+.btn.green{background:#25d366;color:#fff}
+section{padding:60px 6%}h2{font-size:34px;color:#102a43}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0002}
+.card img{width:100%;height:210px;object-fit:cover}.card div{padding:20px}
+.price{color:#b7791f;font-size:22px;font-weight:bold}.tag{background:#e8f0e8;padding:5px 10px;border-radius:20px;font-size:13px}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+form{max-width:650px;background:#fff;padding:28px;border-radius:14px}
+footer{background:#102a43;color:#fff;padding:35px 6%}footer a{color:#f0b429}
+@media(max-width:700px){.hero h1{font-size:34px}nav{display:none}}
+</style></head><body>
+<header><div class="logo">VRAJ <span>BUILDERS</span> LIMITED</div>
+<nav><a href="#listings">Properties</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header>
+
+<div class="hero"><h1>Find Your Next Home in Nairobi</h1>
+<p>Quality properties for letting and selling, handled personally from viewing to handover.</p>
+<a class="btn" href="#listings">View Properties</a>
+<a class="btn green" href="https://wa.me/254720896771?text=Hello%20Vraj%20Builders,%20I%20need%20a%20property%20in%20Nairobi">WhatsApp Us</a></div>
+
+<section id="listings"><h2>Available Properties</h2>
+<div class="grid" id="properties"><p>Loading properties...</p></div></section>
+
+<section id="services" style="background:#fff"><h2>Our Services</h2>
+<div class="grid">
+<div class="card"><div><h3>🏠 Property Letting</h3><p>Houses and apartments for rent across Nairobi, matched to your budget and area.</p></div></div>
+<div class="card"><div><h3>🔑 Property Selling</h3><p>Homes and plots for sale, with guided viewings and honest advice.</p></div></div>
+<div class="card"><div><h3>🤝 Personal Support</h3><p>Talk directly to us on call or WhatsApp, no middlemen confusion.</p></div></div>
+</div></section>
+
+<section id="contact"><h2>Send an Enquiry</h2>
+<form id="enquiryForm">
+<input id="name" placeholder="Your name" required>
+<input id="phone" placeholder="Your phone / WhatsApp" required>
+<select id="interest"><option>Renting</option><option>Buying</option><option>Selling my property</option><option>Letting my property</option></select>
+<textarea id="message" rows="4" placeholder="Area, budget, bedrooms you need..." required></textarea>
+<button class="btn" type="submit">Send Enquiry</button>
+<p id="status"></p></form>
+<p><b>Call:</b> <a href="tel:+254720896771">0720896771</a><br>
+<b>WhatsApp:</b> <a href="https://wa.me/254720896771">0720896771</a> / <a href="https://wa.me/254714067125">0714067125</a><br>
+<b>Email:</b> <a href="mailto:Kilonzodavid576@gmail.com">Kilonzodavid576@gmail.com</a><br>
+<b>Location:</b> Nairobi, Kenya</p></section>
+
+<footer>© 2026 Vraj Builders Limited, Nairobi. <a href="admin.html">Admin Login</a></footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,getDocs,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyARnVevB0mYV0mDlkiMvy12iEiaNKRFnBk",authDomain:"vraj-builders-limited.firebaseapp.com",projectId:"vraj-builders-limited",storageBucket:"vraj-builders-limited.firebasestorage.app",messagingSenderId:"856627194420",appId:"1:856627194420:web:0320f32453f85054c43861"};
+const db=getFirestore(initializeApp(firebaseConfig));
+const box=document.getElementById('properties');
+try{
+ const snap=await getDocs(collection(db,'projects'));
+ if(snap.empty){box.innerHTML='<p>No properties listed yet. WhatsApp us, new listings coming soon.</p>';}
+ else{box.innerHTML='';snap.forEach(d=>{const p=d.data();
+  box.innerHTML+=`<div class="card"><img src="${p.image||'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900'}"><div>
+  <span class="tag">${p.type||'For Rent'}</span><h3>${p.title||''}</h3>
+  <p>📍 ${p.location||'Nairobi'}</p><p>${p.description||''}</p>
+  <p class="price">${p.price||''}</p>
+  <a class="btn green" href="https://wa.me/254720896771?text=${encodeURIComponent('Hello, I am interested in '+(p.title||'a property'))}">Enquire on WhatsApp</a>
+  </div></div>`;});}
+}catch(e){box.innerHTML='<p>Properties loading failed. Please WhatsApp us.</p>';}
+document.getElementById('enquiryForm').onsubmit=async e=>{
+ e.preventDefault();const s=document.getElementById('status');s.textContent='Sending...';
+ try{await addDoc(collection(db,'enquiries'),{name:name.value,phone:phone.value,interest:interest.value,message:message.value,createdAt:serverTimestamp()});
+ s.textContent='✅ Sent. We will contact you soon.';e.target.reset();}
+ catch(err){s.textContent='❌ Failed, please WhatsApp us instead.';}
+};
+</script></body></html>
