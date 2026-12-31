@@ -21,6 +21,7 @@ button.del{background:#c0392b;padding:8px 14px}.item{border-bottom:1px solid #dd
 <input id="price" placeholder="Price e.g. KSh 35,000 / month">
 <select id="type"><option>For Rent</option><option>For Sale</option></select>
 <input id="image" placeholder="Photo link (paste image URL, optional)">
+ <input id="link" placeholder="Property website link (optional)">
 <textarea id="description" rows="3" placeholder="Description: bedrooms, parking, water..."></textarea>
 <button id="addBtn">Publish Property</button><p id="addStatus"></p>
 <button id="logoutBtn">Logout</button></div>
@@ -43,7 +44,7 @@ onAuthStateChanged(auth,u=>{
  if(u){loadProperties();loadEnquiries();}});
 addBtn.onclick=async()=>{
  if(!title.value||!price.value){addStatus.textContent='Fill title and price';return;}
- await addDoc(collection(db,'projects'),{title:title.value,location:loc.value,price:price.value,type:type.value,image:image.value,description:description.value,createdAt:serverTimestamp()});
+ await addDoc(collection(db,'projects'),{title:title.value,location:loc.value,price:price.value,type:type.value,image:image.value,link:link.value,description:description.value,createdAt:serverTimestamp()});
  addStatus.textContent='✅ Property published on website';
  title.value=loc.value=price.value=image.value=description.value='';loadProperties();};
 async function loadProperties(){
