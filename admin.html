@@ -14,11 +14,10 @@ button.del{background:#c0392b;padding:8px 14px}.item{border-bottom:1px solid #dd
 <input id="email" value="binginaya708@gmail.com">
 <input id="password" type="password" placeholder="Admin password">
 <button id="loginBtn">Login</button><p id="loginStatus"></p></div>
-
 <div id="panel">
 <div class="box"><h2>Add Property</h2>
 <input id="title" placeholder="Title e.g. 2 Bedroom Apartment">
-<input id="location" placeholder="Location e.g. Ruaka, Nairobi">
+<input id="loc" placeholder="Location e.g. Ruaka, Nairobi">
 <input id="price" placeholder="Price e.g. KSh 35,000 / month">
 <select id="type"><option>For Rent</option><option>For Sale</option></select>
 <input id="image" placeholder="Photo link (paste image URL, optional)">
@@ -44,9 +43,9 @@ onAuthStateChanged(auth,u=>{
  if(u){loadProperties();loadEnquiries();}});
 addBtn.onclick=async()=>{
  if(!title.value||!price.value){addStatus.textContent='Fill title and price';return;}
- await addDoc(collection(db,'projects'),{title:title.value,location:location.value,price:price.value,type:type.value,image:image.value,description:description.value,createdAt:serverTimestamp()});
+ await addDoc(collection(db,'projects'),{title:title.value,location:loc.value,price:price.value,type:type.value,image:image.value,description:description.value,createdAt:serverTimestamp()});
  addStatus.textContent='✅ Property published on website';
- title.value=location.value=price.value=image.value=description.value='';loadProperties();};
+ title.value=loc.value=price.value=image.value=description.value='';loadProperties();};
 async function loadProperties(){
  const s=await getDocs(collection(db,'projects'));properties.innerHTML=s.empty?'No properties yet':'';
  s.forEach(d=>{const p=d.data();properties.innerHTML+=`<div class="item"><b>${p.title}</b> - ${p.price}<br>${p.location} (${p.type})<br><button class="del" onclick="delItem('projects','${d.id}')">Delete</button></div>`;});}
