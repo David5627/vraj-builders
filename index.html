@@ -20,9 +20,10 @@ input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc
 form{max-width:650px;background:#fff;padding:28px;border-radius:14px}
 footer{background:#102a43;color:#fff;padding:35px 6%}footer a{color:#f0b429}
 @media(max-width:700px){.hero h1{font-size:34px}nav{display:none}}
+ 
 </style></head><body>
 <header><div class="logo">VRAJ <span>BUILDERS</span> LIMITED</div>
-<nav><a href="#listings">Properties</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="#home">Home</a><a href="#listings">Properties</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header>
 
 <div class="hero"><h1>Find Your Next Home in Nairobi</h1>
 <p>Quality properties for letting and selling, handled personally from viewing to handover.</p>
@@ -72,10 +73,9 @@ try{
   <a class="btn green" href="https://wa.me/254720896771?text=${encodeURIComponent('Hello, I am interested in '+(p.title||'a property'))}">Enquire on WhatsApp</a>
   </div></div>`;});}
 }catch(e){box.innerHTML='<p>Properties loading failed. Please WhatsApp us.</p>';}
-document.getElementById('enquiryForm').onsubmit=async e=>{
- e.preventDefault();const s=document.getElementById('status');s.textContent='Sending...';
- try{await addDoc(collection(db,'enquiries'),{name:name.value,phone:phone.value,interest:interest.value,message:message.value,createdAt:serverTimestamp()});
- s.textContent='✅ Sent. We will contact you soon.';e.target.reset();}
- catch(err){s.textContent='❌ Failed, please WhatsApp us instead.';}
-};
+
+</script><script>
+function showPage(id){let pages={home:['.hero','#enquiry'],listings:['#listings'],services:['#services'],contact:['#contact']};document.querySelectorAll('.hero,#listings,#services,#contact,#enquiry').forEach(e=>e.style.display='none');(pages[id]||pages.home).forEach(s=>document.querySelector(s).style.display='block');window.scrollTo(0,0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();showPage(a.getAttribute('href').slice(1))});
+showPage('home');
 </script></body></html>
