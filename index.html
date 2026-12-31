@@ -69,6 +69,7 @@ try{
   <span class="tag">${p.type||'For Rent'}</span><h3>${p.title||''}</h3>
   <p>📍 ${p.location||'Nairobi'}</p><p>${p.description||''}</p>
   <p class="price">${p.price||''}</p>
+  ${p.link?'<a class="btn" href="'+p.link+'" target="_blank">View Website</a>':''}
   <a class="btn green" href="https://wa.me/254720896771?text=${encodeURIComponent('Hello, I am interested in '+(p.title||'a property'))}">Enquire on WhatsApp</a>
   </div></div>`;});}
 }catch(e){box.innerHTML='<p>Properties loading failed. Please WhatsApp us.</p>';}
